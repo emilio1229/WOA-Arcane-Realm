@@ -232,7 +232,7 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     const bossWave = this.wave % 5 === 0;
     const count = bossWave ? 1 : Math.min(4 + Math.floor(this.wave * 0.7), 12);
     for (let i = 0; i < count; i++) {
-      this.enemies.push(this.makeUnit("enemy", 1130 + i * 40, bossWave));
+      this.enemies.push(this.makeUnit("enemy", 1090 + i * 20, bossWave));
     }
     this.showNotice(bossWave ? `BOSS WAVE ${this.wave} · A REALM BREAKER APPROACHES` : `WAVE ${this.wave}`);
     this.refreshHud();
