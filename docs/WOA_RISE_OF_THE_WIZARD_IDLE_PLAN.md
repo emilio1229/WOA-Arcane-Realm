@@ -34,7 +34,7 @@ No inventory, crafting, manual combat, skill-tree maze, or extra currencies in t
 
 ### Progression
 - Gold is the only spendable resource in the first version.
-- Fortress upgrades change the visible fortress at levels 3 and 5.
+- Fortress upgrades change the visible fortress at levels 3, 5, 8, and 12.
 - Army upgrades increase ally strength and the number of allies that can be deployed.
 - Enemy health and rewards scale with the wave. Boss defeats grant a larger gold reward.
 - Local save/restore and offline rewards are device-local and capped at eight hours; they are not secure or server-authoritative.
@@ -63,6 +63,6 @@ No inventory, crafting, manual combat, skill-tree maze, or extra currencies in t
 
 - Added a dedicated `idle.html` entry page and a Phaser idle battle scene on the feature branch.
 - Replaced procedural character/fortress placeholder drawings with Piskel-compatible pixel-art source projects and PNG runtime sprite sheets.
-- First art set includes wizard, knight, goblin, brute, realm guardian, three fortress stages, and the Shattered Frontier background.
+- First art set includes wizard, knight, goblin, brute, realm guardian, five fortress stages, and the Shattered Frontier background.
 - First playable loop includes automatic battles, waves, a boss every fifth wave, gold rewards, two upgrades, local saving, and capped offline gold.
 - TypeScript syntax and Piskel/PNG structure checks were run locally. A full dependency-backed build and browser playtest are still pending; the branch is not deployed.

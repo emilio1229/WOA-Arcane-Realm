@@ -24,6 +24,9 @@ These are editable Piskel model-version-2 projects for the first pixel-art pass.
 | `fortresss_stage_3.piskel` | `fortress_stage_3.png` | 1 | Fortress level 5 form |
 | `shattered_frontier.piskel` | `shattered_frontier.png` | 1 | Starter realm background |
 
+| `fortress_stage_4.piskel` | `fortress_stage_4.png` | 1 | Fortress level 8 form |
+| `fortress_stage_5.piskel` | `fortress_stage_5.png` | 1 | Fortress level 12 form |
+
 ## Art rules
 
 - Keep transparent backgrounds on characters and fortress assets.

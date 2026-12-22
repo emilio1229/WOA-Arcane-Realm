@@ -64,6 +64,8 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     this.load.image("fortress-1", "/assets/idle/fortress_stage_1.png");
     this.load.image("fortress-2", "/assets/idle/fortress_stage_2.png");
     this.load.image("fortress-3", "/assets/idle/fortress_stage_3.png");
+    this.load.image("fortress-4", "/assets/idle/fortress_stage_4.png");
+    this.load.image("fortress-5", "/assets/idle/fortress_stage_5.png");
   }
 
   create() {
@@ -159,7 +161,7 @@ class RiseOfTheWizardScene extends Phaser.Scene {
 
   private drawFortress() {
     this.fortressArt.removeAll(true);
-    const stage = this.fortressLevel >= 5 ? 3 : this.fortressLevel >= 3 ? 2 : 1;
+    const stage = this.fortressLevel >= 12 ? 5 : this.fortressLevel >= 8 ? 4 : this.fortressLevel >= 5 ? 3 : this.fortressLevel >= 3 ? 2 : 1;
     const fortress = this.add.image(0, 0, `fortress-${stage}`).setOrigin(0.5, 1).setScale(2.55);
     this.fortressArt.add(fortress);
     const label = this.add.text(0, 10, `FORTRESS · LV ${this.fortressLevel}`, {
@@ -240,7 +242,7 @@ class RiseOfTheWizardScene extends Phaser.Scene {
 
   private spawnAlly() {
     if (this.allies.length >= Math.min(16, 4 + this.troopLevel * 2)) return;
-    this.allies.push(this.makeUnit("ally", 330 + Phaser.Math.Between(-25, 35)));
+    this.allies.push(this.makeUnit("ally", 390 + Phaser.Math.Between(-15, 25)));
   }
 
   private nearestTarget(unit: Unit, targets: Unit[]) {
@@ -388,7 +390,7 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     this.coins -= cost;
     this.fortressLevel += 1;
     this.drawFortress();
-    this.showNotice(this.fortressLevel === 3 || this.fortressLevel === 5 ? "A NEW FORTRESS FORM UNLOCKED" : "THE FORTRESS GROWS STRONGER");
+    this.showNotice([3, 5, 8, 12].includes(this.fortressLevel) ? "A NEW FORTRESS FORM UNLOCKED" : "THE FORTRESS GROWS STRONGER");
     this.refreshHud();
     this.refreshUpgradeButtons();
     this.persist();
