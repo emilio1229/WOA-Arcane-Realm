@@ -1,0 +1,75 @@
+import { chromium } from "playwright";
+import { spawn } from "node:child_process";
+import { setTimeout as delay } from "node:timers/promises";
+import assert from "node:assert/strict";
+
+const origin = "http://127.0.0.1:5173";
+const server = spawn("npm", ["run", "dev", "--", "--host", "127.0.0.1"], {
+  stdio: "ignore",
+  shell: process.platform === "win32",
+});
+let browser;
+
+async function waitForServer() {
+  for (let attempt = 0; attempt < 40; attempt++) {
+    try {
+      const response = await fetch(origin);
+      if (response.ok) return;
+    } catch {}
+    await delay(250);
+  }
+  throw new Error("Vite development server did not become ready");
+}
+
+try {
+  await waitForServer();
+  browser = await chromium.launch({
+    headless: true,
+    executablePath: process.env.CHROME_BIN,
+    args: ["--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows"],
+  });
+
+  const idle = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  const idleErrors = [];
+  const assetFailures = [];
+  idle.on("pageerror", error => idleErrors.push(error.message));
+  idle.on("requestfailed", request => {
+    if (request.url().includes("/assets/idle/")) assetFailures.push(request.url());
+  });
+
+  await idle.goto(origin, { waitUntil: "domcontentloaded" });
+  await idle.waitForSelector("#game canvas", { state: "visible", timeout: 15000 });
+  await idle.waitForFunction(() => document.querySelector("#upgrade-fortress")?.disabled === false, null, { timeout: 15000, polling: 50 });
+  assert.equal(await idle.title(), "WoA: Rise of the Wizard");
+  assert.equal(await idle.locator("#gold-value").textContent(), "100");
+  assert.equal(await idle.locator("#fortress-level").textContent(), "1");
+
+  await idle.locator("#upgrade-fortress").click();
+  await idle.waitForFunction(() => document.querySelector("#fortress-level")?.textContent === "2", null, { timeout: 5000, polling: 50 });
+  assert.equal(await idle.locator("#gold-value").textContent(), "40", "fortress upgrade should spend the displayed gold cost");
+
+  await idle.reload({ waitUntil: "domcontentloaded" });
+  await idle.waitForSelector("#game canvas", { state: "visible", timeout: 15000 });
+  await idle.waitForFunction(() => document.querySelector("#fortress-level")?.textContent === "2", null, { timeout: 15000, polling: 50 });
+  assert.equal(await idle.locator("#gold-value").textContent(), "40", "idle progress should restore after reload");
+
+  await idle.setViewportSize({ width: 390, height: 844 });
+  await delay(250);
+  const mobileCanvas = await idle.locator("#game canvas").boundingBox();
+  assert.ok(mobileCanvas && mobileCanvas.width > 0 && mobileCanvas.height > 0, "idle battle canvas should fit a mobile viewport");
+  assert.deepEqual(idleErrors, [], "idle game should not throw browser errors");
+  assert.deepEqual(assetFailures, [], "all idle pixel-art assets should load");
+
+  const legacy = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  const legacyErrors = [];
+  legacy.on("pageerror", error => legacyErrors.push(error.message));
+  await legacy.goto(`${origin}/arcane-realm.html`, { waitUntil: "domcontentloaded" });
+  await legacy.waitForSelector("#game canvas", { state: "visible", timeout: 15000 });
+  await legacy.waitForFunction(() => Boolean(window.arcaneTest), null, { timeout: 15000, polling: 50 });
+  assert.deepEqual(legacyErrors, [], "the preserved Arcane Realm page should still load without browser errors");
+
+  console.log("Idle smoke passed: pixel-art assets, automatic scene boot, upgrade spending, save restore, mobile canvas, and preserved legacy entry.");
+} finally {
+  if (browser) await browser.close();
+  server.kill("SIGTERM");
+}
