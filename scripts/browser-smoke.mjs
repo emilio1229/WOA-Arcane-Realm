@@ -22,7 +22,7 @@ async function waitForServer() {
 }
 
 async function waitForGame(page) {
-  await page.goto(origin, { waitUntil: "domcontentloaded" });
+  await page.goto(`${origin}/arcane-realm.html`, { waitUntil: "domcontentloaded" });
   await page.waitForSelector("#game canvas", { state: "visible", timeout: 15000 });
   await page.waitForFunction(() => Boolean(window.arcaneTest), { timeout: 15000 });
   await page.locator("#realm-intro").waitFor({ state: "visible" });
@@ -41,6 +41,28 @@ try {
     executablePath: process.env.CHROME_BIN,
     args: ["--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows"],
   });
+
+  const idleDesktop = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  const idleErrors = [];
+  idleDesktop.on("pageerror", error => idleErrors.push(error.message));
+  await idleDesktop.goto(origin, { waitUntil: "domcontentloaded" });
+  await idleDesktop.waitForSelector("#game canvas", { state: "visible", timeout: 15000 });
+  await idleDesktop.waitForFunction(() => document.querySelector("#upgrade-fortress")?.disabled === false, { timeout: 15000 });
+  assert.equal(await idleDesktop.title(), "WoA: Rise of the Wizard", "the root page should open the idle game");
+  assert.equal(await idleDesktop.locator("#fortress-level").textContent(), "1");
+  await idleDesktop.locator("#upgrade-fortress").click();
+  await idleDesktop.waitForFunction(() => document.querySelector("#fortress-level")?.textContent === "2");
+  assert.equal(await idleDesktop.locator("#gold-value").textContent(), "40", "fortress upgrade should spend the displayed gold cost");
+  await idleDesktop.reload({ waitUntil: "domcontentloaded" });
+  await idleDesktop.waitForSelector("#game canvas", { state: "visible", timeout: 15000 });
+  await idleDesktop.waitForFunction(() => document.querySelector("#fortress-level")?.textContent === "2", { timeout: 15000 });
+  assert.equal(await idleDesktop.locator("#gold-value").textContent(), "40", "idle progress should restore after reload");
+  await idleDesktop.setViewportSize({ width: 390, height: 844 });
+  await delay(250);
+  const idleMobileCanvas = await idleDesktop.locator("#game canvas").boundingBox();
+  assert.ok(idleMobileCanvas && idleMobileCanvas.width > 0 && idleMobileCanvas.height > 0, "idle battle canvas should fit a mobile viewport");
+  assert.deepEqual(idleErrors, [], "idle game should not throw browser errors");
+  await idleDesktop.close();
 
   const desktop = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   const pageErrors = [];

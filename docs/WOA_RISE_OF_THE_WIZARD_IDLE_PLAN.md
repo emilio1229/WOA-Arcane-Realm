@@ -61,7 +61,7 @@ No inventory, crafting, manual combat, skill-tree maze, or extra currencies in t
 
 ## Current status
 
-- Added a dedicated `idle.html` entry page and a Phaser idle battle scene on the feature branch.
+- Made `index.html` and `/idle.html` open the Phaser idle battle; preserved the original active-RPG prototype at `/arcane-realm.html`.
 - Replaced procedural character/fortress placeholder drawings with Piskel-compatible pixel-art source projects and PNG runtime sprite sheets.
 - First art set includes wizard, knight, goblin, brute, realm guardian, five fortress stages, and the Shattered Frontier background.
 - First playable loop includes automatic battles, waves, a boss every fifth wave, gold rewards, two upgrades, local saving, and capped offline gold.
