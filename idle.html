@@ -4,26 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#120d1c" />
-    <meta name="description" content="Build your fortress, command your allies, and conquer the realms in WoA: Rise of the Wizard." />
+    <meta name="description" content="Build your fortress, lead your allies, and conquer the realms in WoA: Rise of the Wizard." />
     <title>WoA: Rise of the Wizard</title>
   </head>
   <body>
     <main id="app" class="idle-app">
       <header class="idle-header">
         <div class="brand"><span class="brand-mark">✧</span><div><strong>RISE OF THE WIZARD</strong><small>WIZARDS OF ARK · IDLE REALM</small></div></div>
-        <div class="resources"><div class="resource gold"><span>✦</span><div><small>GOLD</small><b id="gold-value">100</b></div></div><div class="resource essence"><span>✧</span><div><small>ARCANE ESSENCE</small><b id="essence-value">0</b></div></div><div class="resource wave"><span>⚔</span><div><small>WAVE</small><b id="wave-value">1</b></div></div></div>
+        <div class="resources">
+          <div class="resource gold"><span>✦</span><div><small>GOLD</small><b id="gold-value">100</b></div></div>
+          <div class="resource wave"><span>⚔</span><div><small>WAVE</small><b id="wave-value">1</b></div></div>
+        </div>
       </header>
       <section class="battle-stage">
         <div class="stage-heading"><span>✧ THE SHATTERED FRONTIER</span><b>YOUR FORTRESS · YOUR LEGACY</b></div>
-        <div id="game" aria-label="Automatic side-view battle between your wizard fortress, allied army, and enemy forces"></div>
+        <div id="game" aria-label="Automatic pixel-art battle between your wizard fortress, allied army, and enemy forces"></div>
         <div class="stage-caption"><span><i></i> ALLIES ADVANCING</span><span>REALM BOSS EVERY 5 WAVES</span></div>
       </section>
       <section class="command-deck">
-        <div class="deck-heading"><div><small>BUILD YOUR POWER</small><h1>Fortress &amp; Army</h1></div><p>Every upgrade changes the strength of your realm.</p></div>
+        <div class="deck-heading"><div><small>BUILD YOUR POWER</small><h1>Fortress &amp; Army</h1></div><p>Two upgrades. One growing magical army.</p></div>
         <div class="upgrade-grid">
-          <article class="upgrade-card fortress-card"><div class="upgrade-icon">♜</div><div class="upgrade-copy"><small>FORTRESS · <b id="fortress-level">1</b></small><h2>Raise the Citadel</h2><p>Expand your walls, towers, and arcane heart. Your stronghold visibly grows.</p><div class="upgrade-meta"><span>✦ <b data-cost>60</b> GOLD</span><button id="upgrade-fortress" type="button">UPGRADE <span>↗</span></button></div></div></article>
-          <article class="upgrade-card army-card"><div class="upgrade-icon">⚔</div><div class="upgrade-copy"><small>ARMY · RANK <b id="troop-level">1</b></small><h2>Train the Order</h2><p>Call more allies to the front and increase their strength in battle.</p><div class="upgrade-meta"><span>✦ <b data-cost>45</b> GOLD</span><button id="upgrade-army" type="button">UPGRADE <span>↗</span></button></div></div></article>
-          <article class="upgrade-card realm-card"><div class="upgrade-icon">◈</div><div class="upgrade-copy"><small>REALM GATE</small><h2>The Next Frontier</h2><p>Defeat the first realm's guardian to reveal what lies beyond the veil.</p><div class="upgrade-meta"><span>UNLOCKS AFTER WAVE 25</span><button type="button" disabled>SEALED</button></div></div></article>
+          <article class="upgrade-card fortress-card"><div class="upgrade-icon">♜</div><div class="upgrade-copy"><small>FORTRESS · <b id="fortress-level">1</b></small><h2>Raise the Citadel</h2><p>Grow your stronghold. New fortress forms appear at levels 3 and 5.</p><div class="upgrade-meta"><span>✦ <b data-cost>60</b> GOLD</span><button id="upgrade-fortress" type="button" disabled>UPGRADE <span>↗</span></button></div></div></article>
+          <article class="upgrade-card army-card"><div class="upgrade-icon">⚔</div><div class="upgrade-copy"><small>ARMY · RANK <b id="troop-level">1</b></small><h2>Train the Order</h2><p>Recruit more allies and strengthen every wizard and knight.</p><div class="upgrade-meta"><span>✦ <b data-cost>45</b> GOLD</span><button id="upgrade-army" type="button" disabled>UPGRADE <span>↗</span></button></div></div></article>
+
         </div>
         <footer class="idle-footer"><span>✧ WIZARDS · WARLOCKS · WITCHES</span><button id="save-game" type="button">SAVE PROGRESS</button><span>PROGRESS SAVED ON THIS DEVICE</span></footer>
       </section>
