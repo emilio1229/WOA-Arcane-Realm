@@ -20,10 +20,9 @@ These are editable Piskel model-version-2 projects for the first pixel-art pass.
 | `brute.piskel` | `brute.png` | 4 | Heavy enemy walk loop |
 | `boss.piskel` | `boss.png` | 4 | Realm guardian walk loop |
 | `fortress_stage_1.piskel` | `fortress_stage_1.png` | 1 | Starting fortress |
-| `fortresss_stage_2.piskel` | `fortress_stage_2.png` | 1 | Fortress level 3 form |
-| `fortresss_stage_3.piskel` | `fortress_stage_3.png` | 1 | Fortress level 5 form |
+| `fortress_stage_2.piskel` | `fortress_stage_2.png` | 1 | Fortress level 3 form |
+| `fortress_stage_3.piskel` | `fortress_stage_3.png` | 1 | Fortress level 5 form |
 | `shattered_frontier.piskel` | `shattered_frontier.png` | 1 | Starter realm background |
-
 | `fortress_stage_4.piskel` | `fortress_stage_4.png` | 1 | Fortress level 8 form |
 | `fortress_stage_5.piskel` | `fortress_stage_5.png` | 1 | Fortress level 12 form |
 
