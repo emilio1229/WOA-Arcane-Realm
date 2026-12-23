@@ -313,7 +313,7 @@ class RiseOfTheWizardScene extends Phaser.Scene {
       if (unit.boss) this.showNotice(`REALM BREAKER DEFEATED · +${money(reward)} GOLD`);
       if (this.enemies.length === 0) {
         this.nextWaveAt = this.time.now + 1800;
-        this.showNotice("VICTORY · NEXT WAVE INCOMING");
+        if (!unit.boss) this.showNotice("VICTORY · NEXT WAVE INCOMING");
       }
     } else {
       this.allies = this.allies.filter(item => item !== unit);
