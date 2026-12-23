@@ -94,8 +94,12 @@ try {
   await bossPage.waitForFunction(() => document.querySelector("#troop-level")?.textContent === "2", null, { timeout: 5000, polling: 50 });
   await bossPage.waitForFunction(() => (document.querySelector("#battle-counts")?.textContent ?? "").includes("/8 · ENEMIES 1"), null, { timeout: 5000, polling: 50 });
   assert.equal(await bossPage.locator("#army-aura").textContent(), "ORDER BONUS · +4 ALLY VITALITY · +1.5 ATTACK · 8 ALLY CAPACITY", "army rank should improve stats and capacity");
-  assert.equal(await bossPage.locator("#army-rank-name").textContent(), "ADEPT", "rank two should be named Adept");
+  assert.equal(await bossPage.locator("#army-rank-name").textContent(), "INITIATE", "rank two should remain Initiate");
   assert.equal(await bossPage.locator("#army-preview").textContent(), "NEXT RANK · +4 VITALITY · +1.5 ATTACK · +2 CAPACITY");
+  await bossPage.locator("#upgrade-army").click();
+  await bossPage.waitForFunction(() => document.querySelector("#troop-level")?.textContent === "3", null, { timeout: 5000, polling: 50 });
+  assert.equal(await bossPage.locator("#army-rank-name").textContent(), "ADEPT", "rank three should ascend to Adept");
+  assert.equal(await bossPage.locator("#army-aura").textContent(), "ORDER BONUS · +8 ALLY VITALITY · +3.0 ATTACK · 10 ALLY CAPACITY");
   await bossPage.close();
 
   await idle.setViewportSize({ width: 390, height: 844 });
