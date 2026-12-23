@@ -310,7 +310,6 @@ class RiseOfTheWizardScene extends Phaser.Scene {
         this.showNotice("THE REALM BREAKER IS ENRAGED");
         this.refreshBattleHud();
       }
-      this.hitEffect(target.x, target.y - 28, unit.side === "ally" ? 0xd9a5f3 : 0xff9877);
       this.drawHealthBar(target);
       if (target.boss) this.refreshBossHealth(target);
       if (target.hp <= 0) this.defeat(target);
@@ -356,15 +355,6 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     this.tweens.add({ targets: burst, alpha: 0, scale: 1.8, duration, ease: "Cubic.Out", onComplete: () => burst.destroy() });
   }
 
-    const flash = this.add.circle(x, y, 5, color, 0.9).setDepth(2000);
-    this.tweens.add({
-      targets: flash,
-      scale: 2.5,
-      alpha: 0,
-      duration: 220,
-      onComplete: () => flash.destroy(),
-    });
-  }
 
   private defeat(unit: Unit) {
     if (unit.hp <= 0 && !unit.sprite.active) return;
