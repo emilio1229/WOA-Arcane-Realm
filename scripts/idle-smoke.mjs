@@ -44,17 +44,20 @@ try {
   assert.equal(await idle.title(), "WoA: Rise of the Wizard");
   assert.equal(await idle.locator("#gold-value").textContent(), "100");
   assert.equal(await idle.locator("#fortress-level").textContent(), "1");
+  assert.equal(await idle.locator("#fortress-aura").textContent(), "CITADEL AURA · +0 ALLY VITALITY · +0.0 ATTACK");
   assert.equal(await idle.locator("#realm-progress-label").textContent(), "NEXT REALM BREAKER · WAVE 5");
   assert.equal(await idle.locator("#realm-progress-value").textContent(), "1 / 5");
 
   await idle.locator("#upgrade-fortress").click();
   await idle.waitForFunction(() => document.querySelector("#fortress-level")?.textContent === "2", null, { timeout: 5000, polling: 50 });
   assert.equal(await idle.locator("#gold-value").textContent(), "40", "fortress upgrade should spend the displayed gold cost");
+  assert.equal(await idle.locator("#fortress-aura").textContent(), "CITADEL AURA · +2 ALLY VITALITY · +0.5 ATTACK", "fortress level should improve the citadel aura");
 
   await idle.reload({ waitUntil: "domcontentloaded" });
   await idle.waitForSelector("#game canvas", { state: "visible", timeout: 15000 });
   await idle.waitForFunction(() => document.querySelector("#fortress-level")?.textContent === "2", null, { timeout: 15000, polling: 50 });
   assert.equal(await idle.locator("#gold-value").textContent(), "40", "idle progress should restore after reload");
+  assert.equal(await idle.locator("#fortress-aura").textContent(), "CITADEL AURA · +2 ALLY VITALITY · +0.5 ATTACK", "fortress aura should restore from saved levels");
 
   await idle.locator("#save-game").click();
 
