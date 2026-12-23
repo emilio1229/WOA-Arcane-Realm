@@ -134,11 +134,26 @@ class RiseOfTheWizardScene extends Phaser.Scene {
       this.troopLevel = Math.max(1, Math.min(1000, Math.floor(safeNumber(data.troopLevel, 1))));
       const lastSaved = safeNumber(data.lastSaved, Date.now());
       const elapsed = Math.max(0, Math.min(Date.now() - lastSaved, 8 * 60 * 60 * 1000));
-      const offlineKills = Math.floor(elapsed / 45000);
-      if (offlineKills > 0) {
-        const reward = offlineKills * this.rewardForWave();
+      let offlineKills = Math.floor(elapsed / 45000);
+      let wavesCleared = 0;
+      let reward = 0;
+      while (offlineKills > 0) {
+        const bossWave = this.wave % 5 === 0;
+        const enemiesInWave = bossWave ? 1 : Math.min(5 + Math.floor(this.wave * 0.9), 18);
+        const waveReward = bossWave ? 220 + this.wave * 35 : this.rewardForWave();
+        const killsThisWave = Math.min(offlineKills, enemiesInWave);
+        reward += killsThisWave * waveReward;
+        offlineKills -= killsThisWave;
+        if (killsThisWave === enemiesInWave) {
+          this.wave += 1;
+          wavesCleared += 1;
+        }
+      }
+      if (reward > 0) {
         this.coins = Math.min(1e12, this.coins + reward);
-        this.offlineSummary = `WHILE YOU WERE AWAY · +${money(reward)} GOLD`;
+        this.offlineSummary = wavesCleared > 0
+          ? `WHILE YOU WERE AWAY · ${wavesCleared} WAVES CLEARED · +${money(reward)} GOLD`
+          : `WHILE YOU WERE AWAY · +${money(reward)} GOLD`;
       }
     } catch {
       try { localStorage.removeItem(SAVE_KEY); } catch { /* Storage may be disabled. */ }

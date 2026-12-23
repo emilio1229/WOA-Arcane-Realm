@@ -58,6 +58,17 @@ try {
 
   await idle.locator("#save-game").click();
 
+  const offlinePage = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  await offlinePage.addInitScript(() => localStorage.setItem("woa.riseWizard.idle.v1", JSON.stringify({
+    coins: 500, wave: 5, fortressLevel: 1, troopLevel: 1, lastSaved: Date.now() - 90000,
+  })));
+  await offlinePage.goto(origin, { waitUntil: "domcontentloaded" });
+  await offlinePage.waitForSelector("#game canvas", { state: "visible", timeout: 15000 });
+  await offlinePage.waitForFunction(() => document.querySelector("#wave-value")?.textContent === "6", null, { timeout: 5000, polling: 50 });
+  assert.equal(await offlinePage.locator("#gold-value").textContent(), "915", "offline progress should clear a boss wave and reward the next wave's defeated enemy");
+  assert.match(await offlinePage.locator("#battle-state").textContent(), /ALLIES ADVANCING|REALM BREAKER BATTLE/);
+  await offlinePage.close();
+
   const bossPage = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   await bossPage.addInitScript(() => localStorage.setItem("woa.riseWizard.idle.v1", JSON.stringify({
     coins: 500, wave: 5, fortressLevel: 1, troopLevel: 1, lastSaved: Date.now(),
