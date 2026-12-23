@@ -46,6 +46,8 @@ try {
   assert.equal(await idle.locator("#fortress-level").textContent(), "1");
   assert.equal(await idle.locator("#fortress-aura").textContent(), "CITADEL AURA · +0 ALLY VITALITY · +0.0 ATTACK");
   assert.equal(await idle.locator("#army-aura").textContent(), "ORDER BONUS · +0 ALLY VITALITY · +0.0 ATTACK · 6 ALLY CAPACITY");
+  assert.equal(await idle.locator("#fortress-preview").textContent(), "NEXT LEVEL · +2 ALLY VITALITY · +0.5 ATTACK");
+  assert.equal(await idle.locator("#army-preview").textContent(), "NEXT RANK · +4 VITALITY · +1.5 ATTACK · +2 CAPACITY");
   assert.equal(await idle.locator("#realm-progress-label").textContent(), "NEXT REALM BREAKER · WAVE 5");
   assert.equal(await idle.locator("#realm-progress-value").textContent(), "1 / 5");
 
@@ -53,6 +55,7 @@ try {
   await idle.waitForFunction(() => document.querySelector("#fortress-level")?.textContent === "2", null, { timeout: 5000, polling: 50 });
   assert.equal(await idle.locator("#gold-value").textContent(), "40", "fortress upgrade should spend the displayed gold cost");
   assert.equal(await idle.locator("#fortress-aura").textContent(), "CITADEL AURA · +2 ALLY VITALITY · +0.5 ATTACK", "fortress level should improve the citadel aura");
+  assert.equal(await idle.locator("#fortress-preview").textContent(), "NEXT LEVEL · +2 ALLY VITALITY · +0.5 ATTACK");
 
   await idle.reload({ waitUntil: "domcontentloaded" });
   await idle.waitForSelector("#game canvas", { state: "visible", timeout: 15000 });
@@ -90,6 +93,7 @@ try {
   await bossPage.waitForFunction(() => document.querySelector("#troop-level")?.textContent === "2", null, { timeout: 5000, polling: 50 });
   await bossPage.waitForFunction(() => (document.querySelector("#battle-counts")?.textContent ?? "").includes("/8 · ENEMIES 1"), null, { timeout: 5000, polling: 50 });
   assert.equal(await bossPage.locator("#army-aura").textContent(), "ORDER BONUS · +4 ALLY VITALITY · +1.5 ATTACK · 8 ALLY CAPACITY", "army rank should improve stats and capacity");
+  assert.equal(await bossPage.locator("#army-preview").textContent(), "NEXT RANK · +4 VITALITY · +1.5 ATTACK · +2 CAPACITY");
   await bossPage.close();
 
   await idle.setViewportSize({ width: 390, height: 844 });
