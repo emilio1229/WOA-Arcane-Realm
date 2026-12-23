@@ -506,6 +506,16 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     if (troopButton) troopButton.disabled = this.coins < troopCost;
     if (fortPrice) fortPrice.textContent = money(fortCost);
     if (troopPrice) troopPrice.textContent = money(troopCost);
+    const fortPreview = document.querySelector<HTMLElement>("#fortress-preview");
+    const troopPreview = document.querySelector<HTMLElement>("#army-preview");
+    const nextFortressStage = this.fortressStage(this.fortressLevel + 1);
+    if (fortPreview) {
+      const unlock = nextFortressStage > this.fortressStage() ? ` · FORM ${nextFortressStage} UNLOCKS` : "";
+      fortPreview.textContent = `NEXT LEVEL · +2 ALLY VITALITY · +0.5 ATTACK${unlock}`;
+    }
+    if (troopPreview) {
+      troopPreview.textContent = `NEXT RANK · +4 VITALITY · +1.5 ATTACK · +${Math.min(16, this.allyCapacity() + 2) - this.allyCapacity()} CAPACITY`;
+    }
   }
 
   saveNow() {
