@@ -47,7 +47,7 @@ try {
   assert.equal(await idle.locator("#fortress-aura").textContent(), "CITADEL AURA · +0 ALLY VITALITY · +0.0 ATTACK");
   assert.equal(await idle.locator("#army-aura").textContent(), "ORDER BONUS · +0 ALLY VITALITY · +0.0 ATTACK · 6 ALLY CAPACITY");
   assert.equal(await idle.locator("#army-rank-name").textContent(), "INITIATE");
-  assert.equal(await idle.locator("#fortress-preview").textContent(), "NEXT LEVEL · +2 ALLY VITALITY · +0.5 ATTACK");
+  assert.equal(await idle.locator("#fortress-preview").textContent(), "NEXT LEVEL · +2 ALLY VITALITY · +0.5 ATTACK · FORM 2 UNLOCKS");
   assert.equal(await idle.locator("#army-preview").textContent(), "NEXT RANK · +4 VITALITY · +1.5 ATTACK · +2 CAPACITY");
   assert.equal(await idle.locator("#realm-progress-label").textContent(), "NEXT REALM BREAKER · WAVE 5");
   assert.equal(await idle.locator("#realm-progress-value").textContent(), "1 / 5");
