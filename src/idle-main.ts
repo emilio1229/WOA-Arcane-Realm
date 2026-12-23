@@ -274,6 +274,16 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     this.refreshHud();
   }
 
+  private armyRankName(level = this.troopLevel) {
+    if (level >= 25) return "REALM SOVEREIGN";
+    if (level >= 20) return "GRAND ARCHMAGE";
+    if (level >= 15) return "HIGH WIZARD";
+    if (level >= 10) return "ARCHMAGE";
+    if (level >= 5) return "ARCANIST";
+    if (level >= 3) return "ADEPT";
+    return "INITIATE";
+  }
+
   private allyCapacity() {
     return Math.min(16, 4 + this.troopLevel * 2);
   }
@@ -450,6 +460,8 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     if (fortressAura) fortressAura.textContent = `CITADEL AURA · +${(this.fortressLevel - 1) * 2} ALLY VITALITY · +${((this.fortressLevel - 1) * 0.5).toFixed(1)} ATTACK`;
     const armyAura = document.querySelector<HTMLElement>("#army-aura");
     if (armyAura) armyAura.textContent = `ORDER BONUS · +${(this.troopLevel - 1) * 4} ALLY VITALITY · +${((this.troopLevel - 1) * 1.5).toFixed(1)} ATTACK · ${this.allyCapacity()} ALLY CAPACITY`;
+    const armyRank = document.querySelector<HTMLElement>("#army-rank-name");
+    if (armyRank) armyRank.textContent = this.armyRankName();
 
     const values: Array<[string, string]> = [
       ["#gold-value", money(this.coins)],
