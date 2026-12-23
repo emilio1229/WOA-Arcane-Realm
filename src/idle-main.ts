@@ -16,6 +16,7 @@ type Unit = {
   cooldown: number;
   nextAttack: number;
   boss: boolean;
+  enraged: boolean;
 };
 
 type SaveData = {
@@ -204,6 +205,7 @@ class RiseOfTheWizardScene extends Phaser.Scene {
       cooldown: boss ? 1350 : key === "brute" ? 1100 : 900,
       nextAttack: 0,
       boss,
+      enraged: false,
     };
     this.drawHealthBar(unit, barWidth);
 
@@ -226,7 +228,7 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     unit.healthBar.fillRect(-1, -1, width + 2, 5);
     unit.healthBar.fillStyle(0x9e3d5b, 1);
     unit.healthBar.fillRect(0, 0, width, 3);
-    unit.healthBar.fillStyle(0x8ed5a8, 1);
+    unit.healthBar.fillStyle(unit.boss && unit.enraged ? 0xff718e : 0x8ed5a8, 1);
     unit.healthBar.fillRect(0, 0, width * Math.max(0, unit.hp / unit.maxHp), 3);
   }
 
@@ -283,6 +285,17 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     } else if (this.time.now >= unit.nextAttack) {
       unit.nextAttack = this.time.now + unit.cooldown;
       target.hp -= unit.damage;
+      if (target.boss && !target.enraged && target.hp <= target.maxHp * 0.5) {
+        target.enraged = true;
+        target.cooldown = 850;
+        target.damage *= 1.4;
+        target.sprite.setTint(0xff829b);
+        const bossName = target.sprite.getData("bossName") as Phaser.GameObjects.Text | undefined;
+        bossName?.setText("REALM BREAKER · ENRAGED").setColor("#ff718e");
+        this.tweens.add({ targets: target.sprite, scale: 3.45, yoyo: true, duration: 260, repeat: 1 });
+        this.showNotice("THE REALM BREAKER IS ENRAGED");
+        this.refreshBattleHud();
+      }
       this.hitEffect(target.x, target.y - 28, unit.side === "ally" ? 0xd9a5f3 : 0xff9877);
       this.drawHealthBar(target);
       if (target.hp <= 0) this.defeat(target);
@@ -383,11 +396,20 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     const state = document.querySelector<HTMLElement>("#battle-state");
     const counts = document.querySelector<HTMLElement>("#battle-counts");
     if (state) {
+      const boss = this.enemies.find(enemy => enemy.boss);
       state.textContent = this.enemies.length === 0
         ? "WAVE CLEARED · NEXT WAVE SOON"
-        : this.wave % 5 === 0 ? "REALM BREAKER BATTLE" : "ALLIES ADVANCING";
+        : boss?.enraged ? "REALM BREAKER ENRAGED"
+          : boss ? "REALM BREAKER BATTLE" : "ALLIES ADVANCING";
     }
     if (counts) counts.textContent = `ALLIES ${this.allies.length}/${this.allyCapacity()} · ENEMIES ${this.enemies.length}`;
+    const progress = this.wave % 5 === 0 ? 5 : this.wave % 5;
+    const label = document.querySelector<HTMLElement>("#realm-progress-label");
+    const fill = document.querySelector<HTMLElement>("#realm-progress-fill");
+    const value = document.querySelector<HTMLElement>("#realm-progress-value");
+    if (label) label.textContent = this.wave % 5 === 0 ? "REALM BREAKER · CURRENT WAVE" : `NEXT REALM BREAKER · WAVE ${this.wave + (5 - this.wave % 5)}`;
+    if (fill) fill.style.width = `${progress / 5 * 100}%`;
+    if (value) value.textContent = this.wave % 5 === 0 ? "BOSS" : `${progress} / 5`;
   }
 
   private refreshUpgradeButtons() {
