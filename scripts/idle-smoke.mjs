@@ -65,6 +65,9 @@ try {
   await bossPage.waitForFunction(() => document.querySelector("#battle-state")?.textContent === "REALM BREAKER BATTLE", null, { timeout: 15000, polling: 50 });
   assert.equal(await bossPage.locator("#wave-value").textContent(), "5");
   assert.match(await bossPage.locator("#battle-counts").textContent(), /ALLIES \d+\/\d+ · ENEMIES 1/);
+  await bossPage.locator("#upgrade-army").click();
+  await bossPage.waitForFunction(() => document.querySelector("#troop-level")?.textContent === "2", null, { timeout: 5000, polling: 50 });
+  await bossPage.waitForFunction(() => /ALLIES \\d+\\/8 · ENEMIES 1/.test(document.querySelector("#battle-counts")?.textContent ?? ""), null, { timeout: 5000, polling: 50 });
   await bossPage.close();
 
   await idle.setViewportSize({ width: 390, height: 844 });
