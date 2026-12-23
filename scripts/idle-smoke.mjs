@@ -40,7 +40,7 @@ try {
   await idle.goto(origin, { waitUntil: "domcontentloaded" });
   await idle.waitForSelector("#game canvas", { state: "visible", timeout: 15000 });
   await idle.waitForFunction(() => document.querySelector("#upgrade-fortress")?.disabled === false, null, { timeout: 15000, polling: 50 });
-  assert.match(await idle.locator("#battle-counts").textContent(), /ALLIES \d+ · ENEMIES \d+/);
+  assert.match(await idle.locator("#battle-counts").textContent(), /ALLIES \d+\/\d+ · ENEMIES \d+/);
   assert.equal(await idle.title(), "WoA: Rise of the Wizard");
   assert.equal(await idle.locator("#gold-value").textContent(), "100");
   assert.equal(await idle.locator("#fortress-level").textContent(), "1");
@@ -64,7 +64,7 @@ try {
   await bossPage.waitForSelector("#game canvas", { state: "visible", timeout: 15000 });
   await bossPage.waitForFunction(() => document.querySelector("#battle-state")?.textContent === "REALM BREAKER BATTLE", null, { timeout: 15000, polling: 50 });
   assert.equal(await bossPage.locator("#wave-value").textContent(), "5");
-  assert.match(await bossPage.locator("#battle-counts").textContent(), /ENEMIES 1/);
+  assert.match(await bossPage.locator("#battle-counts").textContent(), /ALLIES \d+\/\d+ · ENEMIES 1/);
   await bossPage.close();
 
   await idle.setViewportSize({ width: 390, height: 844 });
