@@ -484,10 +484,21 @@ class RiseOfTheWizardScene extends Phaser.Scene {
   upgradeFortress() {
     const cost = Math.floor(60 * Math.pow(1.72, this.fortressLevel - 1));
     if (this.coins < cost) return;
+    const previousStage = this.fortressStage();
     this.coins -= cost;
     this.fortressLevel += 1;
+    const newStage = this.fortressStage();
     this.drawFortress();
-    this.showNotice([3, 5, 8, 12].includes(this.fortressLevel) ? "A NEW FORTRESS FORM UNLOCKED" : "THE FORTRESS GROWS STRONGER");
+    this.tweens.killTweensOf(this.fortressArt);
+    this.fortressArt.setScale(0.88).setAlpha(0.65);
+    this.tweens.add({ targets: this.fortressArt, scale: 1, alpha: 1, duration: 520, ease: "Back.Out" });
+    if (newStage > previousStage) {
+      const glow = this.add.rectangle(190, 430, 250, 300, 0xc18be8, 0.16).setDepth(510);
+      this.tweens.add({ targets: glow, alpha: 0, scale: 1.35, duration: 650, onComplete: () => glow.destroy() });
+      this.showNotice("FORTRESS ASCENDED · FORM " + newStage + " UNLOCKED");
+    } else {
+      this.showNotice("THE FORTRESS GROWS STRONGER");
+    }
     this.refreshHud();
     this.refreshUpgradeButtons();
     this.persist();
