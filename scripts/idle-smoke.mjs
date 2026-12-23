@@ -40,7 +40,7 @@ try {
   await idle.goto(origin, { waitUntil: "domcontentloaded" });
   await idle.waitForSelector("#game canvas", { state: "visible", timeout: 15000 });
   await idle.waitForFunction(() => document.querySelector("#upgrade-fortress")?.disabled === false, null, { timeout: 15000, polling: 50 });
-  await idle.waitForFunction(() => (document.querySelector("#battle-counts")?.textContent || "").includes("ALLIES 1"), null, { timeout: 5000, polling: 50 });
+  await idle.waitForFunction(() => (document.querySelector("#battle-counts")?.textContent || "").includes("ENEMIES 4"), null, { timeout: 5000, polling: 50 });
   assert.match(await idle.locator("#battle-counts").textContent(), /ALLIES \d+ · ENEMIES \d+/);
   assert.equal(await idle.title(), "WoA: Rise of the Wizard");
   assert.equal(await idle.locator("#gold-value").textContent(), "100");
