@@ -22,13 +22,13 @@ No inventory, crafting, manual combat, skill-tree maze, or extra currencies in t
 - WoA palette: deep violet, restrained magical pink, aged gold, muted stone, and readable armor/robe accents.
 - Keep silhouettes readable at phone scale. Pixel edges stay crisp; never smooth or blur sprite exports.
 - The fortress is a headline visual: stage artwork must change at major upgrade milestones, not just a number or tint.
-- Populate the battlefield with multiple allies and enemies. Bosses use a larger silhouette and health bar.
+- Populate the battlefield with multiple allies and enemies. Regular waves can field up to 18 enemies in staggered rows; bosses use a larger silhouette and dedicated live health bar.
 
 ## Core game systems
 
 ### Automatic battle
 - Wizard and knight allies spawn from the fortress, find targets, advance, and attack automatically.
-- Goblins and brutes approach the allied line; the realm guardian appears every fifth wave.
+- Goblins and brutes approach the allied line in staggered formations of up to 18; the realm guardian appears every fifth wave and enrages below half health.
 - Units have simple health, damage, speed, and attack timing. No player combat controls are required.
 - Keep on-screen unit counts bounded for mobile performance.
 
