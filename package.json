@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "assets:validate": "node scripts/validate-assets.mjs",
     "assets:new": "node scripts/new-asset.mjs",
-    "test:browser": "node scripts/browser-smoke.mjs"
+    "test:browser": "node scripts/idle-smoke.mjs",
+    "test:legacy": "node scripts/browser-smoke.mjs"
   },
   "dependencies": {
     "phaser": "^3.90.0"

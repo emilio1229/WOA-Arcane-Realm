@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#120d1c" />
+    <meta name="description" content="Build your fortress, lead your allies, and conquer the realms in WoA: Rise of the Wizard." />
+    <title>WoA: Rise of the Wizard</title>
+  </head>
+  <body>
+    <main id="app" class="idle-app">
+      <header class="idle-header">
+        <div class="brand"><span class="brand-mark">✧</span><div><strong>RISE OF THE WIZARD</strong><small>WIZARDS OF ARK · IDLE REALM</small></div></div>
+        <div class="resources">
+          <div class="resource gold"><span>✦</span><div><small>GOLD</small><b id="gold-value">100</b></div></div>
+          <div class="resource wave"><span>⚔</span><div><small>WAVE</small><b id="wave-value">1</b></div></div>
+        </div>
+      </header>
+      <section class="battle-stage">
+        <div class="stage-heading"><span>✧ THE SHATTERED FRONTIER</span><b>YOUR FORTRESS · YOUR LEGACY</b></div>
+        <div class="realm-progress" aria-label="Progress toward the next Realm Breaker"><span id="realm-progress-label">NEXT REALM BREAKER · WAVE 5</span><div class="realm-progress-track"><i id="realm-progress-fill"></i></div><b id="realm-progress-value">0 / 5</b></div>
+        <div id="boss-health-panel" class="boss-health-panel" hidden><div class="boss-health-heading"><span>✧ REALM BREAKER</span><b id="boss-health-value">100%</b></div><div class="boss-health-track"><i id="boss-health-fill"></i></div></div>
+        <div id="game" aria-label="Automatic pixel-art battle between your wizard fortress, allied army, and enemy forces"></div>
+        <div class="stage-caption"><span><i></i> <b id="battle-state">ALLIES ADVANCING</b></span><span id="battle-counts">ALLIES 0 · ENEMIES 0</span><span>REALM BOSS EVERY 5 WAVES</span></div>
+      </section>
+      <section class="command-deck">
+        <div class="deck-heading"><div><small>BUILD YOUR POWER</small><h1>Fortress &amp; Army</h1></div><p>Two upgrades. One growing magical army.</p></div>
+        <div class="upgrade-grid">
+          <article class="upgrade-card fortress-card"><div class="upgrade-icon">♜</div><div class="upgrade-copy"><small>FORTRESS · <b id="fortress-level">1</b></small><h2>Raise the Citadel</h2><p>Grow your stronghold. The citadel grows through five visual forms at levels 3, 5, 8, and 12.</p><div class="upgrade-meta"><span>✦ <b data-cost>60</b> GOLD</span><button id="upgrade-fortress" type="button" disabled>UPGRADE <span>↗</span></button></div></div></article>
+          <article class="upgrade-card army-card"><div class="upgrade-icon">⚔</div><div class="upgrade-copy"><small>ARMY · RANK <b id="troop-level">1</b></small><h2>Train the Order</h2><p>Recruit more allies and strengthen every wizard and knight.</p><div class="upgrade-meta"><span>✦ <b data-cost>45</b> GOLD</span><button id="upgrade-army" type="button" disabled>UPGRADE <span>↗</span></button></div></div></article>
+
+        </div>
+        <footer class="idle-footer"><span>✧ WIZARDS · WARLOCKS · WITCHES</span><button id="save-game" type="button">SAVE PROGRESS</button><span>PROGRESS SAVED ON THIS DEVICE</span></footer>
+      </section>
+    </main>
+    <script type="module" src="/src/idle-main.ts"></script>
+  </body>
+</html>
