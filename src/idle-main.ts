@@ -184,9 +184,18 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     }
 
     const sprite = this.add.sprite(x, y, key).setOrigin(0.5, 1);
-    sprite.setScale(boss ? 3.15 : 2.45);
+    sprite.setScale(boss ? 3.15 : side === "ally" ? 2.45 + Math.min(0.3, (this.troopLevel - 1) * 0.035) : 2.45);
     sprite.play(`${key}-walk`);
     sprite.setDepth(y + 20);
+    if (side === "ally" && this.troopLevel > 1) {
+      const rankBadge = this.add.text(x, y - 58, "R" + this.troopLevel, {
+        fontFamily: "Cinzel,serif", fontSize: "9px", color: "#ffe0a0",
+        stroke: "#21152e", strokeThickness: 3,
+      }).setOrigin(0.5).setDepth(y + 45);
+      sprite.setData("rankBadge", rankBadge);
+      if (this.troopLevel >= 5) sprite.setTint(0xffe3a3);
+      else if (this.troopLevel >= 3) sprite.setTint(0xe3c4ff);
+    }
 
     const maxHp = boss ? 110 + this.wave * 12 : side === "ally" ? 12 + this.troopLevel * 4 : key === "brute" ? 13 + this.wave * 2 : 7 + this.wave * 1.5;
     const barWidth = boss ? 62 : 34;
@@ -279,6 +288,8 @@ class RiseOfTheWizardScene extends Phaser.Scene {
       unit.x += ((target.x - unit.x) / distance) * step;
       unit.y += ((target.y - unit.y) / distance) * step;
       unit.sprite.setPosition(unit.x, unit.y).setDepth(unit.y + 20);
+      const rankBadge = unit.sprite.getData("rankBadge") as Phaser.GameObjects.Text | undefined;
+      rankBadge?.setPosition(unit.x, unit.y - 58).setDepth(unit.y + 45);
       if (unit.boss) {
         const bossName = unit.sprite.getData("bossName") as Phaser.GameObjects.Text | undefined;
         bossName?.setPosition(unit.x, unit.y - 168);
@@ -359,8 +370,10 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     if (unit.hp <= 0 && !unit.sprite.active) return;
     unit.hp = 0;
     const bossName = unit.sprite.getData("bossName") as Phaser.GameObjects.Text | undefined;
+    const rankBadge = unit.sprite.getData("rankBadge") as Phaser.GameObjects.Text | undefined;
     this.defeatEffect(unit);
     bossName?.destroy();
+    rankBadge?.destroy();
     unit.sprite.destroy();
     unit.healthBar.destroy();
 
@@ -517,6 +530,17 @@ class RiseOfTheWizardScene extends Phaser.Scene {
       ally.maxHp += 4;
       ally.hp += 4;
       ally.damage += 1.5;
+      const badge = ally.sprite.getData("rankBadge") as Phaser.GameObjects.Text | undefined;
+      if (badge) badge.setText("R" + this.troopLevel);
+      else {
+        const rankBadge = this.add.text(ally.x, ally.y - 58, "R" + this.troopLevel, {
+          fontFamily: "Cinzel,serif", fontSize: "9px", color: "#ffe0a0",
+          stroke: "#21152e", strokeThickness: 3,
+        }).setOrigin(0.5).setDepth(ally.y + 45);
+        ally.sprite.setData("rankBadge", rankBadge);
+      }
+      if (this.troopLevel >= 5) ally.sprite.setTint(0xffe3a3);
+      else if (this.troopLevel >= 3) ally.sprite.setTint(0xe3c4ff);
       this.drawHealthBar(ally);
     }
     this.showNotice("YOUR ALLIES GROW STRONGER");
