@@ -448,6 +448,8 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     this.troopLabel.setText(`ARMY RANK ${this.troopLevel}`);
     const fortressAura = document.querySelector<HTMLElement>("#fortress-aura");
     if (fortressAura) fortressAura.textContent = `CITADEL AURA · +${(this.fortressLevel - 1) * 2} ALLY VITALITY · +${((this.fortressLevel - 1) * 0.5).toFixed(1)} ATTACK`;
+    const armyAura = document.querySelector<HTMLElement>("#army-aura");
+    if (armyAura) armyAura.textContent = `ORDER BONUS · +${(this.troopLevel - 1) * 4} ALLY VITALITY · +${((this.troopLevel - 1) * 1.5).toFixed(1)} ATTACK · ${this.allyCapacity()} ALLY CAPACITY`;
 
     const values: Array<[string, string]> = [
       ["#gold-value", money(this.coins)],
