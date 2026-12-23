@@ -172,8 +172,8 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     this.fortressArt.add(label);
   }
 
-  private makeUnit(side: Side, x: number, boss = false): Unit {
-    const y = 580 + Phaser.Math.Between(-8, 8);
+  private makeUnit(side: Side, x: number, boss = false, spawnY?: number): Unit {
+    const y = spawnY ?? 580 + Phaser.Math.Between(-8, 8);
     let key: string;
     if (side === "ally") {
       key = this.allySpawnCount++ % 3 === 2 ? "knight" : "wizard";
@@ -234,9 +234,11 @@ class RiseOfTheWizardScene extends Phaser.Scene {
 
   private spawnWave() {
     const bossWave = this.wave % 5 === 0;
-    const count = bossWave ? 1 : Math.min(4 + Math.floor(this.wave * 0.7), 12);
+    const count = bossWave ? 1 : Math.min(5 + Math.floor(this.wave * 0.9), 18);
     for (let i = 0; i < count; i++) {
-      this.enemies.push(this.makeUnit("enemy", 1090 + i * 20, bossWave));
+      const x = bossWave ? 1120 : 1010 + (i % 6) * 48;
+      const y = bossWave ? 580 : 530 + Math.floor(i / 6) * 25 + Phaser.Math.Between(-5, 5);
+      this.enemies.push(this.makeUnit("enemy", x, bossWave, y));
     }
     this.showNotice(bossWave ? `BOSS WAVE ${this.wave} · A REALM BREAKER APPROACHES` : `WAVE ${this.wave}`);
     this.refreshHud();
