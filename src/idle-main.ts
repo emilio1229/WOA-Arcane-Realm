@@ -338,7 +338,11 @@ class RiseOfTheWizardScene extends Phaser.Scene {
       return { mote, x: Math.cos(angle) * (unit.boss ? 34 : 20), y: Math.sin(angle) * (unit.boss ? 28 : 18) - 8 };
     });
     burst.add([puff, ...motes.map(item => item.mote)]);
-    this.tweens.add({ targets: burst, alpha: 0, scale: 1.8, duration: unit.boss ? 520 : 320, ease: "Cubic.Out", onUpdate: () => motes.forEach(item => item.mote.setPosition(item.x, item.y)), onComplete: () => burst.destroy() });
+    const duration = unit.boss ? 520 : 320;
+    for (const item of motes) {
+      this.tweens.add({ targets: item.mote, x: item.x, y: item.y, duration, ease: "Cubic.Out" });
+    }
+    this.tweens.add({ targets: burst, alpha: 0, scale: 1.8, duration, ease: "Cubic.Out", onComplete: () => burst.destroy() });
   }
 
     const flash = this.add.circle(x, y, 5, color, 0.9).setDepth(2000);
