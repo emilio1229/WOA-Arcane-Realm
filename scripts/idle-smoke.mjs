@@ -40,6 +40,8 @@ try {
   await idle.goto(origin, { waitUntil: "domcontentloaded" });
   await idle.waitForSelector("#game canvas", { state: "visible", timeout: 15000 });
   await idle.waitForFunction(() => document.querySelector("#upgrade-fortress")?.disabled === false, null, { timeout: 15000, polling: 50 });
+  await idle.waitForFunction(() => (document.querySelector("#battle-counts")?.textContent || "").includes("ALLIES 1"), null, { timeout: 5000, polling: 50 });
+  assert.match(await idle.locator("#battle-counts").textContent(), /ALLIES \\d+ · ENEMIES \\d+/);
   assert.equal(await idle.title(), "WoA: Rise of the Wizard");
   assert.equal(await idle.locator("#gold-value").textContent(), "100");
   assert.equal(await idle.locator("#fortress-level").textContent(), "1");
@@ -52,6 +54,19 @@ try {
   await idle.waitForSelector("#game canvas", { state: "visible", timeout: 15000 });
   await idle.waitForFunction(() => document.querySelector("#fortress-level")?.textContent === "2", null, { timeout: 15000, polling: 50 });
   assert.equal(await idle.locator("#gold-value").textContent(), "40", "idle progress should restore after reload");
+
+  await idle.locator("#save-game").click();
+
+  const bossPage = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  await bossPage.addInitScript(() => localStorage.setItem("woa.riseWizard.idle.v1", JSON.stringify({
+    coins: 500, wave: 5, fortressLevel: 1, troopLevel: 1, lastSaved: Date.now(),
+  })));
+  await bossPage.goto(origin, { waitUntil: "domcontentloaded" });
+  await bossPage.waitForSelector("#game canvas", { state: "visible", timeout: 15000 });
+  await bossPage.waitForFunction(() => document.querySelector("#battle-state")?.textContent === "REALM BREAKER BATTLE", null, { timeout: 15000, polling: 50 });
+  assert.equal(await bossPage.locator("#wave-value").textContent(), "5");
+  assert.match(await bossPage.locator("#battle-counts").textContent(), /ENEMIES 1/);
+  await bossPage.close();
 
   await idle.setViewportSize({ width: 390, height: 844 });
   await delay(250);
