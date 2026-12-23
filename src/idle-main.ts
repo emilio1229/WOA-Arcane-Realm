@@ -287,6 +287,7 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     } else if (this.time.now >= unit.nextAttack) {
       unit.nextAttack = this.time.now + unit.cooldown;
       target.hp -= unit.damage;
+      this.attackEffect(unit, target);
       if (target.boss && !target.enraged && target.hp <= target.maxHp * 0.5) {
         target.enraged = true;
         target.cooldown = 850;
@@ -305,7 +306,41 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     }
   }
 
+  private attackEffect(attacker: Unit, target: Unit) {
+    const sprite = attacker.sprite;
+    if (sprite.active && !attacker.boss) {
+      const homeX = sprite.x;
+      const homeY = sprite.y;
+      const direction = Math.sign(target.x - homeX) || (attacker.side === "ally" ? 1 : -1);
+      this.tweens.killTweensOf(sprite);
+      this.tweens.add({ targets: sprite, x: homeX + direction * 13, y: homeY - 3, duration: 85, yoyo: true, ease: "Quad.Out" });
+    } else if (sprite.active) {
+      this.tweens.add({ targets: sprite, angle: attacker.side === "ally" ? -4 : 4, duration: 75, yoyo: true, repeat: 1 });
+    }
+    this.hitEffect(target.x, target.y - 28, attacker.side === "ally" ? 0xd9a5f3 : 0xff9877);
+  }
+
   private hitEffect(x: number, y: number, color: number) {
+    const burst = this.add.container(x, y).setDepth(2000);
+    const core = this.add.circle(0, 0, 4, color, 0.95);
+    const sparks = [-1, 0, 1].map((direction, index) => this.add.circle(direction * 5, index === 1 ? -5 : 4, 2, 0xffedc4, 0.95));
+    burst.add([core, ...sparks]);
+    this.tweens.add({ targets: burst, scale: 2.3, alpha: 0, angle: Phaser.Math.Between(-35, 35), duration: 240, ease: "Cubic.Out", onComplete: () => burst.destroy() });
+  }
+
+  private defeatEffect(unit: Unit) {
+    const burst = this.add.container(unit.x, unit.y - 20).setDepth(2100);
+    const puff = this.add.circle(0, 0, unit.boss ? 13 : 7, unit.side === "enemy" ? 0xb98bd4 : 0xe7c28b, 0.65);
+    const count = unit.boss ? 8 : 5;
+    const motes = Array.from({ length: count }, (_, index) => {
+      const angle = index / count * Math.PI * 2;
+      const mote = this.add.circle(Math.cos(angle) * 5, Math.sin(angle) * 5, unit.boss ? 4 : 2.5, 0xf3d9ff, 0.9);
+      return { mote, x: Math.cos(angle) * (unit.boss ? 34 : 20), y: Math.sin(angle) * (unit.boss ? 28 : 18) - 8 };
+    });
+    burst.add([puff, ...motes.map(item => item.mote)]);
+    this.tweens.add({ targets: burst, alpha: 0, scale: 1.8, duration: unit.boss ? 520 : 320, ease: "Cubic.Out", onUpdate: () => motes.forEach(item => item.mote.setPosition(item.x, item.y)), onComplete: () => burst.destroy() });
+  }
+
     const flash = this.add.circle(x, y, 5, color, 0.9).setDepth(2000);
     this.tweens.add({
       targets: flash,
@@ -320,6 +355,7 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     if (unit.hp <= 0 && !unit.sprite.active) return;
     unit.hp = 0;
     const bossName = unit.sprite.getData("bossName") as Phaser.GameObjects.Text | undefined;
+    this.defeatEffect(unit);
     bossName?.destroy();
     unit.sprite.destroy();
     unit.healthBar.destroy();
