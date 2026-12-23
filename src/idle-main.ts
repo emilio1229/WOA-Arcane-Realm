@@ -160,9 +160,13 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     }
   };
 
+  private fortressStage(level = this.fortressLevel) {
+    return level >= 12 ? 5 : level >= 8 ? 4 : level >= 5 ? 3 : level >= 3 ? 2 : 1;
+  }
+
   private drawFortress() {
     this.fortressArt.removeAll(true);
-    const stage = this.fortressLevel >= 12 ? 5 : this.fortressLevel >= 8 ? 4 : this.fortressLevel >= 5 ? 3 : this.fortressLevel >= 3 ? 2 : 1;
+    const stage = this.fortressStage();
     const fortress = this.add.image(0, 0, `fortress-${stage}`).setOrigin(0.5, 1).setScale(2.55);
     this.fortressArt.add(fortress);
     const label = this.add.text(0, 10, `FORTRESS · LV ${this.fortressLevel}`, {
