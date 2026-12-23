@@ -44,6 +44,8 @@ try {
   assert.equal(await idle.title(), "WoA: Rise of the Wizard");
   assert.equal(await idle.locator("#gold-value").textContent(), "100");
   assert.equal(await idle.locator("#fortress-level").textContent(), "1");
+  assert.equal(await idle.locator("#realm-progress-label").textContent(), "NEXT REALM BREAKER · WAVE 5");
+  assert.equal(await idle.locator("#realm-progress-value").textContent(), "1 / 5");
 
   await idle.locator("#upgrade-fortress").click();
   await idle.waitForFunction(() => document.querySelector("#fortress-level")?.textContent === "2", null, { timeout: 5000, polling: 50 });
@@ -64,6 +66,7 @@ try {
   await bossPage.waitForSelector("#game canvas", { state: "visible", timeout: 15000 });
   await bossPage.waitForFunction(() => document.querySelector("#battle-state")?.textContent === "REALM BREAKER BATTLE", null, { timeout: 15000, polling: 50 });
   assert.equal(await bossPage.locator("#wave-value").textContent(), "5");
+  assert.equal(await bossPage.locator("#realm-progress-value").textContent(), "BOSS");
   assert.match(await bossPage.locator("#battle-counts").textContent(), /ALLIES \d+\/\d+ · ENEMIES 1/);
   await bossPage.locator("#upgrade-army").click();
   await bossPage.waitForFunction(() => document.querySelector("#troop-level")?.textContent === "2", null, { timeout: 5000, polling: 50 });
