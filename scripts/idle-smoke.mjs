@@ -67,7 +67,7 @@ try {
   assert.match(await bossPage.locator("#battle-counts").textContent(), /ALLIES \d+\/\d+ · ENEMIES 1/);
   await bossPage.locator("#upgrade-army").click();
   await bossPage.waitForFunction(() => document.querySelector("#troop-level")?.textContent === "2", null, { timeout: 5000, polling: 50 });
-  await bossPage.waitForFunction(() => /ALLIES \\d+\\/8 · ENEMIES 1/.test(document.querySelector("#battle-counts")?.textContent ?? ""), null, { timeout: 5000, polling: 50 });
+  await bossPage.waitForFunction(() => (document.querySelector("#battle-counts")?.textContent ?? "").includes("/8 · ENEMIES 1"), null, { timeout: 5000, polling: 50 });
   await bossPage.close();
 
   await idle.setViewportSize({ width: 390, height: 844 });
