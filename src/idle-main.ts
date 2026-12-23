@@ -240,8 +240,12 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     this.refreshHud();
   }
 
+  private allyCapacity() {
+    return Math.min(16, 4 + this.troopLevel * 2);
+  }
+
   private spawnAlly() {
-    if (this.allies.length >= Math.min(16, 4 + this.troopLevel * 2)) return;
+    if (this.allies.length >= this.allyCapacity()) return;
     this.allies.push(this.makeUnit("ally", 390 + Phaser.Math.Between(-15, 25)));
     this.refreshBattleHud();
   }
@@ -307,7 +311,7 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     if (unit.side === "enemy") {
       const reward = unit.boss ? 220 + this.wave * 35 : this.rewardForWave();
       this.coins = Math.min(1e12, this.coins + reward);
-            this.enemies = this.enemies.filter(item => item !== unit);
+      this.enemies = this.enemies.filter(item => item !== unit);
       this.refreshHud();
       this.refreshUpgradeButtons();
       if (unit.boss) this.showNotice(`REALM BREAKER DEFEATED · +${money(reward)} GOLD`);
@@ -383,7 +387,7 @@ class RiseOfTheWizardScene extends Phaser.Scene {
         ? "WAVE CLEARED · NEXT WAVE SOON"
         : this.wave % 5 === 0 ? "REALM BREAKER BATTLE" : "ALLIES ADVANCING";
     }
-    if (counts) counts.textContent = `ALLIES ${this.allies.length} · ENEMIES ${this.enemies.length}`;
+    if (counts) counts.textContent = `ALLIES ${this.allies.length}/${this.allyCapacity()} · ENEMIES ${this.enemies.length}`;
   }
 
   private refreshUpgradeButtons() {
