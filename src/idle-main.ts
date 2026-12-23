@@ -243,6 +243,7 @@ class RiseOfTheWizardScene extends Phaser.Scene {
   private spawnAlly() {
     if (this.allies.length >= Math.min(16, 4 + this.troopLevel * 2)) return;
     this.allies.push(this.makeUnit("ally", 390 + Phaser.Math.Between(-15, 25)));
+    this.refreshBattleHud();
   }
 
   private nearestTarget(unit: Unit, targets: Unit[]) {
@@ -309,6 +310,7 @@ class RiseOfTheWizardScene extends Phaser.Scene {
             this.enemies = this.enemies.filter(item => item !== unit);
       this.refreshHud();
       this.refreshUpgradeButtons();
+      if (unit.boss) this.showNotice(`REALM BREAKER DEFEATED · +${money(reward)} GOLD`);
       if (this.enemies.length === 0) {
         this.nextWaveAt = this.time.now + 1800;
         this.showNotice("VICTORY · NEXT WAVE INCOMING");
@@ -356,6 +358,7 @@ class RiseOfTheWizardScene extends Phaser.Scene {
   private refreshHud() {
     this.coinsLabel.setText(`✦ ${money(this.coins)} GOLD`);
     this.waveLabel.setText(`WAVE ${this.wave}${this.wave % 5 === 0 ? " · BOSS" : ""}`);
+    this.refreshBattleHud();
     this.fortressLabel.setText(`FORTRESS LEVEL ${this.fortressLevel}`);
     this.troopLabel.setText(`ARMY RANK ${this.troopLevel}`);
 
@@ -371,6 +374,17 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     }
   }
 
+  private refreshBattleHud() {
+    const state = document.querySelector<HTMLElement>("#battle-state");
+    const counts = document.querySelector<HTMLElement>("#battle-counts");
+    if (state) {
+      state.textContent = this.enemies.length === 0
+        ? "WAVE CLEARED · NEXT WAVE SOON"
+        : this.wave % 5 === 0 ? "REALM BREAKER BATTLE" : "ALLIES ADVANCING";
+    }
+    if (counts) counts.textContent = `ALLIES ${this.allies.length} · ENEMIES ${this.enemies.length}`;
+  }
+
   private refreshUpgradeButtons() {
     const fortCost = Math.floor(60 * Math.pow(1.72, this.fortressLevel - 1));
     const troopCost = Math.floor(45 * Math.pow(1.58, this.troopLevel - 1));
@@ -382,6 +396,11 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     if (troopButton) troopButton.disabled = this.coins < troopCost;
     if (fortPrice) fortPrice.textContent = money(fortCost);
     if (troopPrice) troopPrice.textContent = money(troopCost);
+  }
+
+  saveNow() {
+    this.persist();
+    this.showNotice("PROGRESS SAVED");
   }
 
   upgradeFortress() {
@@ -435,5 +454,5 @@ document.querySelector("#upgrade-army")?.addEventListener("click", () => {
   (game.scene.getScene("RiseOfTheWizard") as RiseOfTheWizardScene).upgradeArmy();
 });
 document.querySelector("#save-game")?.addEventListener("click", () => {
-  window.dispatchEvent(new Event("pagehide"));
+  (game.scene.getScene("RiseOfTheWizard") as RiseOfTheWizardScene).saveNow();
 });
