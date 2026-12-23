@@ -216,7 +216,9 @@ class RiseOfTheWizardScene extends Phaser.Scene {
       else if (this.troopLevel >= 3) sprite.setTint(0xe3c4ff);
     }
 
-    const maxHp = boss ? 110 + this.wave * 12 : side === "ally" ? 12 + this.troopLevel * 4 : key === "brute" ? 13 + this.wave * 2 : 7 + this.wave * 1.5;
+    const fortressVitality = Math.max(0, this.fortressLevel - 1) * 2;
+    const fortressAttack = Math.max(0, this.fortressLevel - 1) * 0.5;
+    const maxHp = boss ? 110 + this.wave * 12 : side === "ally" ? 12 + this.troopLevel * 4 + fortressVitality : key === "brute" ? 13 + this.wave * 2 : 7 + this.wave * 1.5;
     const barWidth = boss ? 62 : 34;
     const healthBar = this.add.graphics().setDepth(1000);
     const unit: Unit = {
@@ -228,7 +230,7 @@ class RiseOfTheWizardScene extends Phaser.Scene {
       hp: maxHp,
       maxHp,
       speed: boss ? 13 : side === "ally" ? 36 + this.troopLevel * 2 : key === "brute" ? 17 : 23 + Math.min(this.wave, 18),
-      damage: boss ? 8 + this.wave * 0.65 : side === "ally" ? 2.5 + this.troopLevel * 1.5 : key === "brute" ? 2 + this.wave * 0.3 : 1 + this.wave * 0.2,
+      damage: boss ? 8 + this.wave * 0.65 : side === "ally" ? 2.5 + this.troopLevel * 1.5 + fortressAttack : key === "brute" ? 2 + this.wave * 0.3 : 1 + this.wave * 0.2,
       range: boss ? 68 : 36,
       cooldown: boss ? 1350 : key === "brute" ? 1100 : 900,
       nextAttack: 0,
@@ -444,6 +446,8 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     this.refreshBattleHud();
     this.fortressLabel.setText(`FORTRESS LEVEL ${this.fortressLevel}`);
     this.troopLabel.setText(`ARMY RANK ${this.troopLevel}`);
+    const fortressAura = document.querySelector<HTMLElement>("#fortress-aura");
+    if (fortressAura) fortressAura.textContent = `CITADEL AURA · +${(this.fortressLevel - 1) * 2} ALLY VITALITY · +${((this.fortressLevel - 1) * 0.5).toFixed(1)} ATTACK`;
 
     const values: Array<[string, string]> = [
       ["#gold-value", money(this.coins)],
@@ -513,6 +517,12 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     const previousStage = this.fortressStage();
     this.coins -= cost;
     this.fortressLevel += 1;
+    for (const ally of this.allies) {
+      ally.maxHp += 2;
+      ally.hp += 2;
+      ally.damage += 0.5;
+      this.drawHealthBar(ally);
+    }
     const newStage = this.fortressStage();
     this.drawFortress();
     this.tweens.killTweensOf(this.fortressArt);
