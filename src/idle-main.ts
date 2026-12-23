@@ -298,6 +298,7 @@ class RiseOfTheWizardScene extends Phaser.Scene {
       }
       this.hitEffect(target.x, target.y - 28, unit.side === "ally" ? 0xd9a5f3 : 0xff9877);
       this.drawHealthBar(target);
+      if (target.boss) this.refreshBossHealth(target);
       if (target.hp <= 0) this.defeat(target);
     }
   }
@@ -403,6 +404,7 @@ class RiseOfTheWizardScene extends Phaser.Scene {
           : boss ? "REALM BREAKER BATTLE" : "ALLIES ADVANCING";
     }
     if (counts) counts.textContent = `ALLIES ${this.allies.length}/${this.allyCapacity()} · ENEMIES ${this.enemies.length}`;
+    this.refreshBossHealth(this.enemies.find(enemy => enemy.boss));
     const progress = this.wave % 5 === 0 ? 5 : this.wave % 5;
     const label = document.querySelector<HTMLElement>("#realm-progress-label");
     const fill = document.querySelector<HTMLElement>("#realm-progress-fill");
@@ -410,6 +412,17 @@ class RiseOfTheWizardScene extends Phaser.Scene {
     if (label) label.textContent = this.wave % 5 === 0 ? "REALM BREAKER · CURRENT WAVE" : `NEXT REALM BREAKER · WAVE ${this.wave + (5 - this.wave % 5)}`;
     if (fill) fill.style.width = `${progress / 5 * 100}%`;
     if (value) value.textContent = this.wave % 5 === 0 ? "BOSS" : `${progress} / 5`;
+  }
+
+  private refreshBossHealth(boss?: Unit) {
+    const panel = document.querySelector<HTMLElement>("#boss-health-panel");
+    const fill = document.querySelector<HTMLElement>("#boss-health-fill");
+    const value = document.querySelector<HTMLElement>("#boss-health-value");
+    if (panel) panel.hidden = !boss;
+    if (!boss) return;
+    const percent = Math.max(0, Math.min(100, boss.hp / boss.maxHp * 100));
+    if (fill) fill.style.width = `${percent}%`;
+    if (value) value.textContent = `${Math.ceil(percent)}%`;
   }
 
   private refreshUpgradeButtons() {
