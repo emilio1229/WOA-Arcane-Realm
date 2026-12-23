@@ -317,6 +317,7 @@ class RiseOfTheWizardScene extends Phaser.Scene {
       }
     } else {
       this.allies = this.allies.filter(item => item !== unit);
+      this.refreshBattleHud();
     }
   }
 
