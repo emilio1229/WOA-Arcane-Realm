@@ -567,8 +567,11 @@ class RiseOfTheWizardScene extends Phaser.Scene {
   upgradeArmy() {
     const cost = Math.floor(45 * Math.pow(1.58, this.troopLevel - 1));
     if (this.coins < cost) return;
+    const previousRank = this.armyRankName();
     this.coins -= cost;
     this.troopLevel += 1;
+    const newRank = this.armyRankName();
+    const rankAscended = newRank !== previousRank;
     for (const ally of this.allies) {
       ally.maxHp += 4;
       ally.hp += 4;
@@ -582,11 +585,16 @@ class RiseOfTheWizardScene extends Phaser.Scene {
         }).setOrigin(0.5).setDepth(ally.y + 45);
         ally.sprite.setData("rankBadge", rankBadge);
       }
-      if (this.troopLevel >= 5) ally.sprite.setTint(0xffe3a3);
+      if (this.troopLevel >= 10) ally.sprite.setTint(0xffd27a);
+      else if (this.troopLevel >= 5) ally.sprite.setTint(0xffe3a3);
       else if (this.troopLevel >= 3) ally.sprite.setTint(0xe3c4ff);
       this.drawHealthBar(ally);
+      if (rankAscended) {
+        this.tweens.killTweensOf(ally.sprite);
+        this.tweens.add({ targets: ally.sprite, scale: ally.sprite.scaleX * 1.16, alpha: 0.55, yoyo: true, duration: 180, repeat: 1 });
+      }
     }
-    this.showNotice("YOUR ALLIES GROW STRONGER");
+    this.showNotice(rankAscended ? `ORDER ASCENDED · ${newRank}` : "YOUR ALLIES GROW STRONGER");
     this.refreshHud();
     this.refreshUpgradeButtons();
     this.persist();
